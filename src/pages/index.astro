@@ -1,0 +1,76 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { site, formatDate } from "../site";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Layout>
+  <section class="intro" id="about">
+    <h1>Hi, I'm {site.name}.</h1>
+    {site.tagline && <p class="subtitle">{site.tagline}</p>}
+
+    <div class="about">
+      <p>
+        I enjoy building software and creating things.
+      </p>
+      <p>
+        You can have a look at my experience and projects in this
+        little corner of the internet.
+      </p>
+      <p>
+        We can connect through the links below - I'm always happy to
+        talk to new people! :)
+      </p>
+    </div>
+
+    <div class="social-links">
+      {
+        site.links.map((link) => (
+          <a
+            class="social-pill"
+            href={link.href}
+            target={link.href.startsWith("http") ? "_blank" : undefined}
+            rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          >
+            {link.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <hr />
+
+  <section id="writing">
+    <div class="section-heading">
+      <h2>Writing</h2>
+      <span class="section-count">
+        {posts.length} {posts.length === 1 ? "post" : "posts"}
+      </span>
+    </div>
+
+    <div class="post-list">
+      {
+        posts.map((post) => {
+          const slug = post.id.replace(/\.md$/, "");
+          return (
+            <a class="post-item" href={`/posts/${slug}/`}>
+              <div>
+                <div class="post-item-title">{post.data.title}</div>
+                <p class="post-item-desc">{post.data.description}</p>
+              </div>
+              <time class="post-item-date" datetime={post.data.date.toISOString()}>
+                {formatDate(post.data.date)}
+              </time>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+</Layout>

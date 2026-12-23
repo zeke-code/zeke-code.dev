@@ -15,7 +15,7 @@ const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
 
     <div class="about">
       <p>
-        I enjoy building software and creating things.
+        I enjoy building software, maintaining its infrastructure, and creating things.
       </p>
       <p>
         You can have a look at my experience and projects in this
@@ -43,6 +43,56 @@ const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
       }
     </div>
   </section>
+
+  {
+    site.experience.length > 0 && (
+      <>
+        <hr />
+
+        <section id="experience">
+          <div class="section-heading">
+            <h2>Experience</h2>
+          </div>
+
+          <div class="exp-list">
+            {site.experience.map((item) => (
+              <div class="exp-item">
+                <div class="exp-header">
+                  <div class="exp-role">
+                    <span>{item.role}</span>
+                    <span class="exp-sep" aria-hidden="true">·</span>
+                    {item.url ? (
+                      <a
+                        class="exp-company"
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.company}
+                      </a>
+                    ) : (
+                      <span class="exp-company">{item.company}</span>
+                    )}
+                  </div>
+                  <span class="exp-period">{item.period}</span>
+                </div>
+
+                <p class="exp-desc">{item.description}</p>
+
+                {item.tags && item.tags.length > 0 && (
+                  <div class="exp-tags">
+                    {item.tags.map((tag) => (
+                      <span class="exp-tag">{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      </>
+    )
+  }
 
   <hr />
 
